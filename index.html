@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Image Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>My Image Gallery</h1>
+
+    <button onclick="toggleMode()">Dark / Light Mode</button>
+
+    <p>Welcome to my beautiful image gallery</p>
+
+  <div class="filters">
+    <button onclick="filterImages('all')">All</button>
+
+    <button onclick="filterImages('nature')">Nature</button>
+
+    <button onclick="filterImages('city')">City</button>
+</div>  
+
+<input type="text" id="searchInput" placeholder="Search images...">
+
+<input type="file" id="imageUpload" accept="image/*">
+
+    <div class="gallery">
+
+    <img src="https://picsum.photos/id/10/500/350"
+         class="nature"
+         onclick="openLightbox(this)"
+         alt="Nature">
+
+    <img src="https://picsum.photos/id/1011/500/350"
+         class="nature"
+         onclick="openLightbox(this)"
+         alt="Nature">
+
+    <img src="https://picsum.photos/id/101/500/350"
+         class="city"
+         onclick="openLightbox(this)"
+         alt="City">
+
+    <img src="https://picsum.photos/id/1031/500/350"
+         class="city"
+         onclick="openLightbox(this)"
+         alt="City">
+
+</div>
+
+<div id="lightbox" class="lightbox">
+
+    <button onclick="closeLightbox()">X</button>
+
+    <button onclick="changeImage(-1)">❮</button>
+
+    <img id="lightboxImage" src="" alt="Preview">
+
+    <a id="downloadImage" download>
+    <button>Download Image</button>
+</a>
+
+    <button onclick="changeImage(1)">❯</button>
+
+</div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
